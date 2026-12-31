@@ -38,5 +38,3 @@ Start command: `npm start`. Set the environment variable `HOST=0.0.0.0` so the s
 | `server.js` | Local / Node.js web server |
 | `public/index.html`, `poster.css`, `poster.js` | The app |
 | `public/kudometrics-logo.svg`, `public/font/scriptin.ttf` | Logo and script font |
-
-Other files in `public/` belong to an earlier version and are not published to GitHub Pages.

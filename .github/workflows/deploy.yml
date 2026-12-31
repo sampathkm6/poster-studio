@@ -22,7 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      # publish only the files the app uses, not the old ones kept in public/
+      # publish only the files the browser app uses
       - name: Collect site files
         run: |
           mkdir -p _site/font
