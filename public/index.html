@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Studio – Work Anniversary & Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="poster.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- ============ Sidebar ============ -->
+        <aside class="sidebar">
+            <header class="brand">
+                <img src="kudometrics-logo.svg" alt="" class="brand-mark">
+                <h1>Poster Studio</h1>
+            </header>
+
+            <p class="nav-label">Templates</p>
+            <nav class="tabs" role="tablist">
+                <button class="tab active" data-template="anniversary" role="tab">
+                    <span class="tab-ico">&#x1F3C6;</span> Work Anniversary
+                </button>
+                <button class="tab" data-template="birthday" role="tab">
+                    <span class="tab-ico">&#x1F382;</span> Birthday
+                </button>
+            </nav>
+
+            <section class="help">
+                <h2>How to edit</h2>
+
+                <h3>Text</h3>
+                <ul>
+                    <li>Click any text on the poster and type.</li>
+                    <li><kbd>Tab</kbd> next text, <kbd>Shift</kbd> + <kbd>Tab</kbd> previous.</li>
+                    <li><kbd>Enter</kbd> or <kbd>Esc</kbd> to finish.</li>
+                    <li>Highlight message words: select them, then <kbd>Ctrl</kbd> + <kbd>B</kbd>.</li>
+                    <li>Dates: type the numbers, e.g. 15082026.</li>
+                </ul>
+
+                <h3>Photo</h3>
+                <ul>
+                    <li>Click the photo area, or drop an image on the poster.</li>
+                    <li>Drag to move, corners to resize, round handle to rotate.</li>
+                    <li>Fine-tune in the <b>Adjust photo</b> card.</li>
+                </ul>
+
+                <h3>Finish</h3>
+                <ul>
+                    <li>Scroll over the preview to zoom.</li>
+                    <li>Click <b>Download PNG</b>.</li>
+                </ul>
+            </section>
+
+            <!-- form values used by poster.js; editing happens on the poster -->
+            <div hidden>
+            <section class="group">
+                <h2>Details</h2>
+
+                <div class="row two" id="row-year">
+                    <div class="field">
+                        <label for="input-year">Year</label>
+                        <input type="number" id="input-year" value="1" min="0">
+                    </div>
+                    <div class="field">
+                        <label for="input-suffix">Suffix</label>
+                        <input type="text" id="input-suffix" value="st" maxlength="3">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="input-name">Name</label>
+                    <input type="text" id="input-name" value="Employee Name" placeholder="Employee name">
+                </div>
+
+                <div class="field">
+                    <label for="input-designation">Designation</label>
+                    <input type="text" id="input-designation" value="Executive" placeholder="e.g. Executive">
+                </div>
+
+                <div class="field">
+                    <label for="input-department">Department</label>
+                    <input type="text" id="input-department" value="Human Resources"
+                        placeholder="e.g. Human Resources">
+                </div>
+
+                <div class="field">
+                    <label for="input-date" id="label-date">Date of Joining</label>
+                    <input type="text" id="input-date" value="06.01.2025" placeholder="DD.MM.YYYY" inputmode="numeric"
+                        autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label for="input-quote">Message</label>
+                    <textarea id="input-quote" rows="4"></textarea>
+                    <small>Tip: wrap words in *stars* to highlight them in colour.</small>
+                </div>
+            </section>
+
+            <section class="group">
+                <h2>Photo</h2>
+                <label class="dropzone" id="dropzone" for="input-image">
+                    <input type="file" id="input-image" accept="image/*" hidden>
+                    <span class="dz-ico">📷</span>
+                    <span class="dz-text"><b>Choose a photo</b><br><em>or drop it here · click the photo on the
+                            poster to adjust it</em></span>
+                </label>
+
+            </section>
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <header class="topbar">
+                <span class="size-pill" id="size-label">1080 &times; 1080 px</span>
+                <button class="btn primary" id="btn-download">&#x2B07; Download PNG</button>
+            </header>
+
+            <!-- ============ Preview ============ -->
+            <main class="stage" id="stage">
+                <canvas id="poster"></canvas>
+
+                <!-- transform box around the selected photo -->
+                <div class="xform" id="xform" hidden>
+                    <button type="button" class="handle rot" data-handle="rotate" title="Rotate">&#x21BB;</button>
+                    <button type="button" class="handle nw" data-handle="scale" title="Resize"></button>
+                    <button type="button" class="handle ne" data-handle="scale" title="Resize"></button>
+                    <button type="button" class="handle sw" data-handle="scale" title="Resize"></button>
+                    <button type="button" class="handle se" data-handle="scale" title="Resize"></button>
+                </div>
+
+                <!-- floating adjustment card -->
+                <div class="float-card" id="float-card" hidden>
+                    <header>
+                        <h3>Adjust photo</h3>
+                        <button type="button" id="btn-close-card" aria-label="Close">&times;</button>
+                    </header>
+                <div id="adjustments" hidden>
+                    <div class="slider"><label for="s-zoom">Zoom</label><input type="range" id="s-zoom" min="1"
+                            max="3" step="0.01" value="1"><input type="number" class="value-box" id="o-zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom"></div>
+                    <div class="slider"><label for="s-x">Move X</label><input type="range" id="s-x" min="-100"
+                            max="100" step="1" value="0"><input type="number" class="value-box" id="o-x" min="-100" max="100" step="1" value="0" aria-label="Move X"></div>
+                    <div class="slider"><label for="s-y">Move Y</label><input type="range" id="s-y" min="-100"
+                            max="100" step="1" value="0"><input type="number" class="value-box" id="o-y" min="-100" max="100" step="1" value="0" aria-label="Move Y"></div>
+                    <div class="slider"><label for="s-rotation">Rotate</label><input type="range" id="s-rotation"
+                            min="-180" max="180" step="1" value="0"><input type="number" class="value-box" id="o-rotation" min="-180" max="180" step="1" value="0" aria-label="Rotate in degrees"></div>
+                    <div class="slider"><label for="s-brightness">Brightness</label><input type="range"
+                            id="s-brightness" min="-50" max="50" step="1" value="0"><input type="number" class="value-box" id="o-brightness" min="-50" max="50" step="1" value="0" aria-label="Brightness"></div>
+                    <div class="slider"><label for="s-contrast">Contrast</label><input type="range" id="s-contrast"
+                            min="0" max="200" step="1" value="100"><input type="number" class="value-box" id="o-contrast" min="0" max="200" step="1" value="100" aria-label="Contrast percent"></div>
+                    <div class="slider"><label for="s-saturation">Saturation</label><input type="range"
+                            id="s-saturation" min="0" max="200" step="1" value="100"><input type="number" class="value-box" id="o-saturation" min="0" max="200" step="1" value="100" aria-label="Saturation percent"></div>
+                    <div class="btn-row">
+                        <button class="btn ghost" id="btn-reset">Reset</button>
+                        <button class="btn ghost danger" id="btn-remove">Remove photo</button>
+                    </div>
+                </div>
+                    <label class="btn ghost replace" for="input-image">Replace photo</label>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="poster.js"></script>
+</body>
+
+</html>
